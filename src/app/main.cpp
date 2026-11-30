@@ -224,7 +224,10 @@ int main(int argc, char *argv[])
 
     auto *manager = engine.singletonInstance<GameManager *>("com.someblocks.d2rloader", "GameManager");
     QLocalServer instanceServer;
-    listenForLaunches(&instanceServer, manager);
+    // Later D2RLoaders ask for accounts of the default folder.
+    if (configDir.isEmpty()) {
+        listenForLaunches(&instanceServer, manager);
+    }
     if (launches) {
         manager->startByName(parser.values(launchOption), parser.values(sequenceOption));
     }
