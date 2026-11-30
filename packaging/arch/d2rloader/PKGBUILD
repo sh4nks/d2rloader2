@@ -1,11 +1,11 @@
 # Maintainer: Peter Justin <peter.justin@outlook.com>
 
 pkgname=d2rloader
-pkgver=0.7.0
+pkgver=2.0.0
 pkgrel=1
 pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
 arch=('x86_64')
-url='https://github.com/sh4nks/d2rloader2'
+url='https://github.com/sh4nks/d2rloader'
 license=('MIT')
 depends=(
   gcc-libs
@@ -31,11 +31,11 @@ optdepends=(
   'gamemode: run the game with GameMode'
   'breeze: Breeze widget style'
 )
-source=("$pkgname-$pkgver.tar.gz::https://github.com/sh4nks/d2rloader2/archive/v$pkgver.tar.gz")
+source=("$pkgname-$pkgver.tar.gz::https://github.com/sh4nks/d2rloader/archive/v$pkgver.tar.gz")
 sha256sums=('SKIP')
 
 build() {
-  cmake -B build -S d2rloader2-$pkgver \
+  cmake -B build -S d2rloader-$pkgver \
     -DCMAKE_BUILD_TYPE=None \
     -DCMAKE_INSTALL_PREFIX=/usr \
     -DBUILD_TESTING=OFF
@@ -44,5 +44,5 @@ build() {
 
 package() {
   DESTDIR="$pkgdir" cmake --install build
-  install -Dm644 d2rloader2-$pkgver/LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
+  install -Dm644 d2rloader-$pkgver/LICENSE.md -t "$pkgdir/usr/share/licenses/$pkgname"
 }

@@ -1,4 +1,4 @@
-.PHONY: clean build format run help format appimage flatpak windows windows-installer
+.PHONY: clean build format run help format appimage flatpak windows windows-installer appdata-releases
 .DEFAULT_GOAL := help
 
 VERSION := $(shell sed -n 's/^set(RELEASE_SERVICE_VERSION_\(MAJOR\|MINOR\|MICRO\) "\(.*\)")$$/\2/p' CMakeLists.txt | paste -sd.)
@@ -33,6 +33,9 @@ windows: ## Build the portable Windows zip into build-windows/ (MSYS2 UCRT64).
 
 windows-installer: windows ## Build the Windows installer into build-windows/ (MSYS2 UCRT64).
 	packaging/windows/build-installer.sh
+
+appdata-releases: ## Update the releases section of the metainfo from CHANGELOG.md.
+	python packaging/generate_appdata_releases.py --output-file src/app/com.someblocks.d2rloader.metainfo.xml
 
 clean: ## Remove unwanted stuff such as __pycache__, etc...
 	find . -name '*.pyc' -exec rm -f {} +

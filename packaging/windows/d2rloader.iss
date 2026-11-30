@@ -6,9 +6,9 @@ AppId={{59BA45B2-25D4-49E8-B8FC-E48986E500AB}
 AppName=D2RLoader
 AppVersion={#AppVersion}
 AppPublisher=someblocks
-AppPublisherURL=https://github.com/sh4nks/d2rloader2
-AppSupportURL=https://github.com/sh4nks/d2rloader2/issues
-AppUpdatesURL=https://github.com/sh4nks/d2rloader2/releases
+AppPublisherURL=https://github.com/sh4nks/d2rloader
+AppSupportURL=https://github.com/sh4nks/d2rloader/issues
+AppUpdatesURL=https://github.com/sh4nks/d2rloader/releases
 VersionInfoVersion={#AppVersion}
 ; Installs for the current user only, into %LOCALAPPDATA%\Programs, so no
 ; administrator rights are needed.

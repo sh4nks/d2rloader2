@@ -96,7 +96,7 @@ export LDAI_OUTPUT="$work/D2RLoader-$version-x86_64.AppImage"
 # Lets AppImageUpdate fetch only the changed blocks of the next release. The
 # glob has to match the asset name the release carries, and the .zsync written
 # next to the AppImage has to be uploaded alongside it.
-export LDAI_UPDATE_INFORMATION="gh-releases-zsync|sh4nks|d2rloader2|latest|D2RLoader-*x86_64.AppImage.zsync"
+export LDAI_UPDATE_INFORMATION="gh-releases-zsync|sh4nks|d2rloader|latest|D2RLoader-*x86_64.AppImage.zsync"
 
 "$tools/linuxdeploy-x86_64.AppImage" \
     --appdir "$appdir" \

@@ -1,10 +1,29 @@
-# D2RLoader 2
+# Diablo 2 Resurrected Loader
 
-Note: This repo will eventually be merged into sh4nks/d2rloader.
+This is a Qt app which manages starting multiple Diablo 2 Resurrected instances.
+
+Its heavily inspired by <a href="https://github.com/shupershuff/Diablo2RLoader">shupershuff/Diablo2RLoader</a> - a powerful PowerShell CLI solution for multiboxing D2R with even more features than this loader. Check this repo out if you want to learn more about multiboxing D2R :-)
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/sh4nks/d2rloader2/master/packaging/screenshot.png" width="800">
+  <img src="https://raw.githubusercontent.com/sh4nks/d2rloader/main/packaging/screenshot.png" width="800">
 </p>
+
+Version 2 is a rewrite in C++. The previous Python version lives on in the [v1.x](https://github.com/sh4nks/d2rloader/tree/v1.x) branch.
+Version v1.x is organic - no AI used if you prefer the old one.
+
+
+## Features
+
+- Start multiple D2R instances, each with its own account, region, launch parameters and game settings
+- Password, Token (works with MFA) and Steam authentication
+- Launch Sequences to start a group of accounts with one click
+- Loot Filter library with a filter for each account
+- Terror Zone and Diablo Clone info with desktop notifications
+- Custom window titles for the game windows
+- Start accounts and launch sequences from the command line
+- Linux: Skip Intro and Remember Window Position (KDE Plasma only)
+- AppImage, Flatpak and Arch Linux package for Linux, installer and portable zip for Windows
+
 
 ## Getting Started
 
@@ -22,16 +41,16 @@ On Windows it is ``%LOCALAPPDATA%\d2rloader``.
 You can change the config-dir by passing ``--config-dir`` to the launch arguments of d2rloader.
 
 
-### Upgrading from the previous D2RLoader
+### Upgrading from D2RLoader 1.x
 
-The first start imports the configuration of the [previous D2RLoader](https://github.com/sh4nks/d2rloader)
+The first start imports the configuration of [D2RLoader 1.x](https://github.com/sh4nks/d2rloader/tree/v1.x)
 when its ``settings.json`` is found in ``%APPDATA%\d2rloader`` on Windows or ``~/.config/d2rloader`` on Linux.
 The old account settings are renamed to accounts.json.bak.
 
 
 ## Installation
 
-All downloads are on the [release page](https://github.com/sh4nks/d2rloader2/releases).
+All downloads are on the [release page](https://github.com/sh4nks/d2rloader/releases).
 To build the app yourself see [BUILD.md](BUILD.md).
 
 
@@ -135,10 +154,29 @@ $ d2rloader --minimized --sequence "MF Team"   # the same but minimized
   The accounts are started after those of a launch sequence that is still running.
 
 
+## Game Performance Improvements
+
+- Skip Intro (``-skiptobnet`` doesn't work anymore...). On KDE Plasma the _Skip Intro_ setting does this without a mod.
+
+  https://www.nexusmods.com/diablo2resurrected/mods/194
+
+
+- TinyMod (replaces HD textures to lower memory usage)
+
+  https://github.com/D2R-Gimli/TinyMod
+
+
+## Companion Tools
+
+- [d2rinfo](https://github.com/sh4nks/d2rinfo) -> D2Emu API
+- [d2rreg](https://github.com/sh4nks/d2rreg) -> Token Authentication for Linux
+
+
 ## Disclaimer
 
 I used LLMs to develop this. If you are looking for an organic version use the
-old [d2rloader](https://github.com/sh4nks/d2rloader).
+old [d2rloader](https://github.com/sh4nks/d2rloader/tree/v1.x).
+
 
 ## Credits
 

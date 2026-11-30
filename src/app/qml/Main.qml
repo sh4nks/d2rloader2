@@ -214,7 +214,7 @@ Kirigami.ApplicationWindow {
             MenuItem {
                 text: KI18n.i18nc("@action:inmenu", "&Open README")
                 icon.name: "help-contents"
-                onTriggered: Qt.openUrlExternally("https://github.com/sh4nks/d2rloader2#readme")
+                onTriggered: Qt.openUrlExternally("https://github.com/sh4nks/d2rloader#readme")
             }
             MenuSeparator {}
             MenuItem {

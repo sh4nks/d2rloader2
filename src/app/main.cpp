@@ -167,8 +167,8 @@ int main(int argc, char *argv[])
                         QString(),
                         QStringLiteral("https://d2emu.com"));
 
-    aboutData.setHomepage(QStringLiteral("https://github.com/sh4nks/d2rloader2"));
-    aboutData.setBugAddress("https://github.com/sh4nks/d2rloader2/issues");
+    aboutData.setHomepage(QStringLiteral("https://github.com/sh4nks/d2rloader"));
+    aboutData.setBugAddress("https://github.com/sh4nks/d2rloader/issues");
     aboutData.setCopyrightStatement(QStringLiteral("Copyright (c) 2025 - 2026 Peter Justin"));
     aboutData.setOrganizationDomain("someblocks.com");
     aboutData.setDesktopFileName(QStringLiteral("com.someblocks.d2rloader"));

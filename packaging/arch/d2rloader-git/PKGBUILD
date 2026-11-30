@@ -5,7 +5,7 @@ pkgver=0.1.0.r0.g0000000
 pkgrel=1
 pkgdesc='Launch and manage several Diablo II: Resurrected accounts'
 arch=('x86_64')
-url='https://github.com/sh4nks/d2rloader2'
+url='https://github.com/sh4nks/d2rloader'
 license=('MIT')
 depends=(
   gcc-libs
@@ -33,7 +33,7 @@ optdepends=(
 )
 provides=("${pkgname%-git}")
 conflicts=("${pkgname%-git}")
-source=("${pkgname%-git}::git+ssh://git@someblocks.com/sh4nks/d2rloader2.git")
+source=("${pkgname%-git}::git+https://github.com/sh4nks/d2rloader.git")
 sha256sums=('SKIP')
 
 pkgver() {

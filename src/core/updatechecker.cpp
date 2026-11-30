@@ -35,12 +35,12 @@ namespace
  * The releases/latest endpoint reports the newest release that is neither a
  * draft nor a pre-release, which is what the check should offer.
  */
-const QUrl LatestReleaseUrl = QUrl(QStringLiteral("https://api.github.com/repos/sh4nks/d2rloader2/releases/latest"));
+const QUrl LatestReleaseUrl = QUrl(QStringLiteral("https://api.github.com/repos/sh4nks/d2rloader/releases/latest"));
 
 /**
  * The GitHub API answers 403 to a request without a user agent.
  */
-const QString UserAgent = QStringLiteral("D2RLoader (https://github.com/sh4nks/d2rloader2)");
+const QString UserAgent = QStringLiteral("D2RLoader (https://github.com/sh4nks/d2rloader)");
 
 /**
  * How long a check's result stands before the startup check asks again.
