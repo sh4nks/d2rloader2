@@ -5,8 +5,7 @@
 
 ### Added
 
-- The folder holding the settings, accounts, game settings and loot filters can be changed with the new
-  _Configuration Folder_ setting, or for a single run with `--config-dir`
+- `--config-dir` starts D2RLoader with the settings, accounts, game settings and loot filters of another folder
 
 ### Changed
 

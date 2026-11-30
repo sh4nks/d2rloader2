@@ -1,4 +1,5 @@
 #include "legacyconfig.h"
+#include "../core/configfolder.h"
 #include "../core/logging.h"
 #include "d2rloaderconfig.h"
 #include "gamesettings.h"
@@ -239,7 +240,8 @@ LegacyConfig::Result LegacyConfig::migrate(QObject *parent)
 {
     Result result;
     auto *config = D2RLoaderConfig::self();
-    if (config->legacyConfigImported()) {
+    // A folder given on the command line starts with what is in it.
+    if (config->legacyConfigImported() || ConfigFolder::fromCommandLine()) {
         return result;
     }
 

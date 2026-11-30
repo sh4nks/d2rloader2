@@ -1,4 +1,5 @@
 #include "updatechecker.h"
+#include "configfolder.h"
 #include "d2rloaderconfig.h"
 #include "logging.h"
 #include "verifieddownload.h"
@@ -522,7 +523,10 @@ void UpdateChecker::launch(const QString &installer)
 {
     // /SILENT only shows the progress and the errors. RELAUNCH is this
     // application's own switch: d2rloader.iss starts D2RLoader again for it.
-    const QStringList arguments{QStringLiteral("/SILENT"), QStringLiteral("/NORESTART"), QStringLiteral("/RELAUNCH=1")};
+    QStringList arguments{QStringLiteral("/SILENT"), QStringLiteral("/NORESTART"), QStringLiteral("/RELAUNCH=1")};
+    if (ConfigFolder::fromCommandLine()) {
+        arguments.append(QStringLiteral("/CONFIGDIR=") + ConfigFolder::path());
+    }
     if (!QProcess::startDetached(installer, arguments)) {
         failInstall(i18nc("@info", "Could not start the installer."));
         return;
@@ -585,7 +589,8 @@ void UpdateChecker::updateAppImage()
         }
 
         qCInfo(LOG_UPDATES) << "Updated" << appImage << "- starting it again and quitting";
-        if (!QProcess::startDetached(appImage, {})) {
+        const QStringList arguments = ConfigFolder::fromCommandLine() ? QStringList{QStringLiteral("--config-dir"), ConfigFolder::path()} : QStringList();
+        if (!QProcess::startDetached(appImage, arguments)) {
             failInstall(i18nc("@info version", "D2RLoader %1 is installed, but could not be started. Start it yourself.", version));
             return;
         }

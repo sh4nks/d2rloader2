@@ -44,7 +44,7 @@
     </entry>
     <entry name="wineprefixPath" type="Path">
       <label>Directory holding one wineprefix per account, used to run the game.</label>
-      <default code="true">ConfigFolder::path() + QStringLiteral("/wineprefixes")</default>
+      <default code="true">ConfigFolder::defaultPath() + QStringLiteral("/wineprefixes")</default>
     </entry>
     <entry name="protonPath" type="Path">
       <label>Proton runtime used when an account does not override it.</label>

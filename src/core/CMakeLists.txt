@@ -21,14 +21,14 @@ ecm_add_qml_module(Core GENERATE_PLUGIN_SOURCE
         logbuffer.h
         logbuffer.cpp
         paths.h
-        configfolder.h
-        configfolder.cpp
         desktopsession.h
         updatechecker.h
         updatechecker.cpp
 )
 
 target_sources(Core PRIVATE
+    configfolder.h
+    configfolder.cpp
     logging.h
     logging.cpp
     verifieddownload.h

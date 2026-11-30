@@ -189,7 +189,7 @@ int main(int argc, char *argv[])
     const QCommandLineOption minimizedOption(QStringLiteral("minimized"), i18n("Start hidden in the system tray, or minimized where there is none."));
     parser.addOption(minimizedOption);
     const QCommandLineOption configDirOption(QStringLiteral("config-dir"),
-                                             i18n("Keep the settings and accounts of this run in this folder instead of the configured one."),
+                                             i18n("Keep the settings and accounts of this run in this folder instead of the default one."),
                                              i18nc("@info:shell value of the config-dir option", "folder"));
     parser.addOption(configDirOption);
     parser.process(app);
@@ -197,12 +197,15 @@ int main(int argc, char *argv[])
     GameInfo::setDebugMode(parser.isSet(debugOption));
 
     const bool launches = parser.isSet(launchOption) || parser.isSet(sequenceOption);
-    if (launches && forwardLaunch(parser.values(launchOption), parser.values(sequenceOption))) {
+    // The D2RLoader that is running does not know the accounts of a folder
+    // given for this run.
+    const QString configDir = parser.value(configDirOption);
+    if (launches && configDir.isEmpty() && forwardLaunch(parser.values(launchOption), parser.values(sequenceOption))) {
         return 0;
     }
 
     // Nothing reads the settings before this.
-    ConfigFolder::setup(parser.value(configDirOption));
+    ConfigFolder::setup(configDir);
     LogBuffer::followSettings();
 
     QQmlApplicationEngine engine;

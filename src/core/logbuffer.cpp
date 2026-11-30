@@ -10,10 +10,12 @@
 #include <QMetaObject>
 #include <QStringList>
 #include <QVariantMap>
+#include <atomic>
 
 namespace
 {
 QtMessageHandler s_previousHandler = nullptr;
+std::atomic_bool s_followsSettings = false;
 
 QString levelName(QtMsgType type)
 {
@@ -97,6 +99,7 @@ void LogBuffer::followSettings()
 {
     LogBuffer &self = instance();
     self.applyLogLevel();
+    s_followsSettings = true;
     self.applyLogFile();
 
     auto *config = D2RLoaderConfig::self();
@@ -141,10 +144,16 @@ void LogBuffer::post(QtMsgType type, const QMessageLogContext &context, const QS
         QStringLiteral("[%1] %2").arg(label, message),
     };
 
+    // logLevel is not applied yet to what is logged before followSettings(),
+    // so that is checked against it once it is appended, which is afterwards.
+    const QByteArray unchecked = s_followsSettings ? QByteArray() : category.toUtf8();
+
     QMetaObject::invokeMethod(
         this,
-        [this, entry = std::move(entry)]() mutable {
-            append(std::move(entry));
+        [this, type, unchecked, entry = std::move(entry)]() mutable {
+            if (unchecked.isEmpty() || QLoggingCategory(unchecked.constData()).isEnabled(type)) {
+                append(std::move(entry));
+            }
         },
         Qt::QueuedConnection);
 }

@@ -35,19 +35,6 @@ FormCard.FormCardPage {
         dialog.open();
     }
 
-    property string configFolderError
-
-    function chooseConfigFolder(folder) {
-        configFolderError = ConfigFolder.choose(folder);
-        configFolderField.text = Qt.binding(() => ConfigFolder.nextPath);
-    }
-
-    FolderDialog {
-        id: configFolderDialog
-        title: KI18n.i18nc("@title:window", "Select Configuration Folder")
-        onAccepted: root.chooseConfigFolder(Paths.toLocalFile(selectedFolder))
-    }
-
     FolderDialog {
         id: gamePathDialog
         title: KI18n.i18nc("@title:window", "Select Game Directory")
@@ -127,53 +114,6 @@ FormCard.FormCardPage {
         }
 
         FormCard.FormDelegateSeparator {}
-
-        FormCard.AbstractFormDelegate {
-            visible: ConfigFolder.selectable
-            contentItem: ColumnLayout {
-                spacing: Kirigami.Units.smallSpacing
-                QQC2.Label {
-                    text: KI18n.i18nc("@label", "Configuration Folder")
-                }
-                QQC2.Label {
-                    text: KI18n.i18nc("@info:label", "Holds the settings, accounts, game settings and loot filters.")
-                    font: Kirigami.Theme.smallFont
-                    opacity: 0.7
-                    wrapMode: Text.WordWrap
-                    Layout.fillWidth: true
-                }
-                RowLayout {
-                    enabled: !ConfigFolder.fromCommandLine
-                    QQC2.TextField {
-                        id: configFolderField
-                        Layout.fillWidth: true
-                        text: ConfigFolder.nextPath
-                        onEditingFinished: {
-                            if (text !== ConfigFolder.nextPath) {
-                                root.chooseConfigFolder(text);
-                            }
-                        }
-                    }
-                    QQC2.Button {
-                        icon.name: "folder-open"
-                        onClicked: root.browseFolderFrom(configFolderDialog, ConfigFolder.nextPath)
-                        QQC2.ToolTip.visible: hovered
-                        QQC2.ToolTip.text: KI18n.i18nc("@info:tooltip", "Browse...")
-                    }
-                }
-                QQC2.Label {
-                    visible: text.length > 0
-                    text: root.configFolderError.length > 0 ? root.configFolderError : ConfigFolder.notice
-                    color: root.configFolderError.length > 0 ? Kirigami.Theme.negativeTextColor : Kirigami.Theme.neutralTextColor
-                    wrapMode: Text.WordWrap
-                    Layout.fillWidth: true
-                }
-            }
-        }
-
-        FormCard.FormDelegateSeparator {
-            visible: ConfigFolder.selectable
-        }
 
         FormCard.AbstractFormDelegate {
             contentItem: ColumnLayout {

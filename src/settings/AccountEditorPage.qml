@@ -309,9 +309,11 @@ FormCard.FormCardPage {
         FormCard.FormPasswordFieldDelegate {
             id: passwordField
             label: KI18n.i18nc("@label", "Battle.net Password")
-            // The delegate would expose the password as its accessible name
-            // and value; the masked field inside stays in the tree.
-            Accessible.ignored: true
+            // As an editable text the delegate would expose the password as
+            // its accessible name and value. The masked field inside stays in
+            // the tree, which has no name of its own.
+            Accessible.role: Accessible.Grouping
+            Accessible.name: label
             visible: root.profile.authMethod === Accounts.AuthMethodModel.Password
             text: root.profile.password
             onEditingFinished: root.profile.password = text

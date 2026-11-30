@@ -19,10 +19,7 @@ Application specific settings are stored in ``$XDG_CONFIG_DIRS/d2rloader/d2rload
 
 On Windows it is ``%LOCALAPPDATA%\d2rloader``.
 
-Another folder can be chosen with _Configuration Folder_ in the application settings. It is used from the
-next start on: a folder without a ``d2rloaderrc`` gets a copy of the settings, accounts, game settings
-and loot filters, a folder that has one is used as it is. ``--config-dir <folder>`` uses a folder for
-a single run without copying anything.
+You can change the config-dir by passing ``--config-dir`` to the launch arguments of d2rloader.
 
 
 ### Upgrading from the previous D2RLoader
