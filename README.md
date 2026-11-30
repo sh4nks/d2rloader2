@@ -15,9 +15,9 @@ I have only tested my Linux environment (Arch Linux) so far. So, if you find any
 The TZ Info and DClone Info require a working API key from [d2emu.com](https://d2emu.com).
 
 Game and Account related things are stored in ``$XDG_CONFIG_DIRS/d2rloader/``.
-Application specific settings are stored in ``$XDG_CONFIG_DIRS/d2rloaderrc``.
+Application specific settings are stored in ``$XDG_CONFIG_DIRS/d2rloader/d2rloaderrc``.
 
-On Windows it should be ``%APPDATA%\d2rloader``.
+On Windows it is ``%LOCALAPPDATA%\d2rloader``.
 
 
 ### Upgrading from the previous D2RLoader

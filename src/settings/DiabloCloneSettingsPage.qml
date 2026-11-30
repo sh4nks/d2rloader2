@@ -45,6 +45,9 @@ FormCard.FormCardPage {
             label: KI18n.i18nc("@label", "API Key")
             placeholderText: KI18n.i18nc("@info:placeholder", "Enter your API key...")
             echoMode: TextInput.Password
+            // The delegate would expose the key as its accessible name and
+            // value; the masked field inside stays in the tree.
+            Accessible.ignored: true
             enabled: !D2RLoaderConfig.useD2RInfo
             text: D2RLoaderConfig.d2emuToken
             onEditingFinished: {

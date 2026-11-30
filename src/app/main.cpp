@@ -10,6 +10,8 @@
 #include <QApplication>
 #include <QCommandLineParser>
 #include <QDataStream>
+#include <QDir>
+#include <QFile>
 #include <QFileInfo>
 #include <QGuiApplication>
 #include <QIcon>
@@ -105,6 +107,21 @@ void listenForLaunches(QLocalServer *server, GameManager *manager)
     });
 }
 
+/**
+ * Up to 0.7.0 the settings file sat next to the d2rloader directory instead of
+ * in it. Returns false when it is still there and could not be moved.
+ */
+bool moveSettingsFile()
+{
+    const QDir config(QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation));
+    const QString previous = config.filePath(QStringLiteral("d2rloaderrc"));
+    const QString current = config.filePath(QStringLiteral("d2rloader/d2rloaderrc"));
+    if (!QFile::exists(previous) || QFile::exists(current)) {
+        return true;
+    }
+    return config.mkpath(QStringLiteral("d2rloader")) && QFile::rename(previous, current);
+}
+
 #ifdef Q_OS_WIN
 // The installer puts this AppUserModelID on its Start Menu shortcut, which is
 // what makes Windows show the app's name and icon for the process in toasts
@@ -134,9 +151,14 @@ int main(int argc, char *argv[])
     QApplication::setOrganizationDomain(QStringLiteral("someblocks.com"));
     QApplication::setApplicationName(QStringLiteral("D2RLoader"));
     QApplication::setDesktopFileName(QStringLiteral("com.someblocks.d2rloader"));
+    // LogBuffer reads the settings, so the file has to be in place first.
+    const bool settingsInPlace = moveSettingsFile();
     LogBuffer::install();
 
     qCInfo(LOG_APP) << "D2RLoader started" << APP_VERSION;
+    if (!settingsInPlace) {
+        qCWarning(LOG_APP) << "Cannot move d2rloaderrc into the d2rloader directory, starting with the default settings";
+    }
 #ifdef Q_OS_WIN
     setAppUserModelId();
 #endif

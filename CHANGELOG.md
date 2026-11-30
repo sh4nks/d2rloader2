@@ -1,6 +1,13 @@
 # Changelog
 
 
+## Unreleased
+
+### Changed
+
+- The settings file `d2rloaderrc` is stored inside the `d2rloader` folder, next to the accounts.
+
+
 ## 0.7.0
 
 Released on Nov 27th, 2026

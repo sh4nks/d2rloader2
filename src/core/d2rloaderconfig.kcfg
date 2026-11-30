@@ -5,7 +5,7 @@
                           http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
   <include>QStandardPaths</include>
 
-  <kcfgfile name="d2rloaderrc"/>
+  <kcfgfile name="d2rloader/d2rloaderrc"/>
 
   <group name="Window">
     <entry name="appSize" type="Size">
