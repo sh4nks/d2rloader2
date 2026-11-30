@@ -1,5 +1,6 @@
 #include "logbuffer.h"
 
+#include "configfolder.h"
 #include "d2rloaderconfig.h"
 #include "logging.h"
 
@@ -7,7 +8,6 @@
 #include <QDir>
 #include <QLoggingCategory>
 #include <QMetaObject>
-#include <QStandardPaths>
 #include <QStringList>
 #include <QVariantMap>
 
@@ -91,7 +91,11 @@ void LogBuffer::install()
     LogBuffer &self = instance();
     self.moveToThread(QCoreApplication::instance()->thread());
     s_previousHandler = qInstallMessageHandler(messageHandler);
+}
 
+void LogBuffer::followSettings()
+{
+    LogBuffer &self = instance();
     self.applyLogLevel();
     self.applyLogFile();
 
@@ -185,7 +189,7 @@ QString LogBuffer::defaultDirectory()
 {
     // Kept next to accounts.json and the wine prefixes rather than in Qt's
     // state location, so everything d2rloader writes lives in one tree.
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/d2rloader/logs");
+    return ConfigFolder::path() + QStringLiteral("/logs");
 }
 
 void LogBuffer::applyLogFile()

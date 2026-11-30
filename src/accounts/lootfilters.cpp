@@ -1,4 +1,5 @@
 #include "lootfilters.h"
+#include "../core/configfolder.h"
 #include "../core/logging.h"
 #include "gamesettings.h"
 #include "profile.h"
@@ -11,7 +12,6 @@
 #include <QJsonObject>
 #include <QRegularExpression>
 #include <QSaveFile>
-#include <QStandardPaths>
 
 namespace
 {
@@ -19,7 +19,7 @@ const QString FilterSuffix = QStringLiteral(".fltr");
 
 QString libraryFolderPath()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/d2rloader/loot_filters");
+    return ConfigFolder::path() + QStringLiteral("/loot_filters");
 }
 
 QString libraryPath(const QString &name)

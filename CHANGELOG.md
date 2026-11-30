@@ -3,6 +3,11 @@
 
 ## Unreleased
 
+### Added
+
+- The folder holding the settings, accounts, game settings and loot filters can be changed with the new
+  _Configuration Folder_ setting, or for a single run with `--config-dir`
+
 ### Changed
 
 - The settings file `d2rloaderrc` is stored inside the `d2rloader` folder, next to the accounts.

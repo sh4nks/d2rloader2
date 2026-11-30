@@ -53,6 +53,12 @@ public:
     static void install();
 
     /**
+     * Applies logLevel, logToFile and logPath, now and when they change. Call
+     * once the settings are open; what was logged before still reaches the file.
+     */
+    static void followSettings();
+
+    /**
      * Directory d2rloader.log is written to unless logPath points elsewhere.
      */
     static QString defaultDirectory();

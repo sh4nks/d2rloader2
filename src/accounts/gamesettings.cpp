@@ -1,4 +1,5 @@
 #include "gamesettings.h"
+#include "../core/configfolder.h"
 #include "../core/logging.h"
 #include "profile.h"
 
@@ -82,7 +83,7 @@ GameSettings::GameSettings(QObject *parent)
 
 QString GameSettings::settingsFolder()
 {
-    return QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/d2rloader/game_settings");
+    return ConfigFolder::path() + QStringLiteral("/game_settings");
 }
 
 QString GameSettings::gamePrefix(const Profile *profile)

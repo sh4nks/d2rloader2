@@ -3,9 +3,9 @@
       xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
       xsi:schemaLocation="http://www.kde.org/standards/kcfg/1.0
                           http://www.kde.org/standards/kcfg/1.0/kcfg.xsd">
-  <include>QStandardPaths</include>
+  <include>configfolder.h</include>
 
-  <kcfgfile name="d2rloader/d2rloaderrc"/>
+  <kcfgfile arg="true"/>
 
   <group name="Window">
     <entry name="appSize" type="Size">
@@ -40,11 +40,11 @@
     </entry>
     <entry name="profilePath" type="Path">
       <label>File the account configuration is stored in.</label>
-      <default code="true">QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/d2rloader/accounts.json")</default>
+      <default code="true">ConfigFolder::path() + QStringLiteral("/accounts.json")</default>
     </entry>
     <entry name="wineprefixPath" type="Path">
       <label>Directory holding one wineprefix per account, used to run the game.</label>
-      <default code="true">QStandardPaths::writableLocation(QStandardPaths::GenericConfigLocation) + QStringLiteral("/d2rloader/wineprefixes")</default>
+      <default code="true">ConfigFolder::path() + QStringLiteral("/wineprefixes")</default>
     </entry>
     <entry name="protonPath" type="Path">
       <label>Proton runtime used when an account does not override it.</label>
